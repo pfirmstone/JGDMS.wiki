@@ -46,14 +46,14 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
     
         Matches(GetArg arg) throws IOException{
             this(Valid.copyCol(arg.get("items", null, List.class),
-			       new LinkedList<Item>(),
-			       Item.class),
-	        arg.get("totalMatches",0)
+			           new LinkedList<Item>(),
+			           Item.class),
+	            arg.get("totalMatches",0)
             );
         }
 
         /** Simple constructor. */
-        public Matches(List items, int totalMatches) {
+        Matches(List items, int totalMatches) {
 	        this.items = items;
 	        this.totalMatches = totalMatches;
         }
