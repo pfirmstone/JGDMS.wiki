@@ -32,11 +32,11 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
         private static final long serialVersionUID = 2L;
 
         /**
-         * ServiceMatches.items as an ArrayList of Item
+         * ServiceMatches.items as an List of Item
          *
          * @serial
          */
-        private final List items;
+        private final List<Item> items;
         /**
          * ServiceMatches.totalMatches
          *
@@ -53,7 +53,7 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
         }
 
         /** Simple constructor. */
-        Matches(List items, int totalMatches) {
+        Matches(List<Item> items, int totalMatches) {
 	        this.items = items;
 	        this.totalMatches = totalMatches;
         }
@@ -62,11 +62,14 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
         ServiceMatches get() throws RemoteException {
 	        return new ServiceMatches(Item.toServiceItem(items), totalMatches);
         }
-    
-        private void writeObject(ObjectOutputStream out) throws IOException {
-	        out.defaultWriteObject();
-        }
     }
+
+###Discussion of example
+Notice the annotation @AtomicSerial? this indicates the class has a constructor that accepts a single GetArg argument.  Implementing @AtomicSerial is actually very simple, and in most cases only requires the addition of a constructor.  Valid provides utility methods to simplify validation of invariants, in this case the List is being defensively copied into a new LinkedList and all elements are being type checked, to ensure they are instances of Item.   You may have also noticed that GetArg.get(String name, T default, Class<T> type) performs type checking.
+
+It is a requirement of @AtomicSerial that all invariant checks are performed before calling another constructor, this guarantees that if invariants are not satisfied, an instance of your object will not be created, thus it will not be reachable from a finalizer or stolen stream reference by an attacker.
+
+There's also a lot more going on under the hood, the developer need not be too concerned about, the ArrayList of items is replaced by another List implementation during serialization when using org.apache.river.api.io.AtomicMarshalOutputStream, because Java Collections cannot be safely deserialized without the risk of DOS occurring.  Collection, List, Set, SortedSet, Map and SortedMap's are all replaced in the stream during serialization, so all the hard work is done for you, all you have to do is defensively copy during construction and perform type checks.
 
 
 
