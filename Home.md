@@ -77,7 +77,4 @@ There's also a lot more going on under the hood, the developer need not be too c
 
 Unlike standard java serialization, the attacker doesn't have access to the full classpath, but a much reduce attack surface; only classes belonging to domains with DeSerializationPermission. An attacker will not be able to create a graph of objects with method call chains used for gadget attacks, provided scope has been limited by DeSerializationPermission and each object checks its own invariants.  
 
-Object's require permission to be created, while invariant checks limit the possible graph of object references an attacker can create.
-
-
-
+Object's require permission to be created, while invariant checks and Java's strong type system limit the possible graph of object references an attacker can create.  Circular references are prohibited to avoid infinite recursion and limits are placed on the serial Object cache and array lengths.  Objects are responsible for recreating their own circular reference structures during construction if required.
