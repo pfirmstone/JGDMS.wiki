@@ -11,8 +11,49 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
 * Deprecation of existing ProxyTrust interfaces and classes, these are complex and don't protect against deserialization of unverified / unknown data, before trust (authentication) has been established over the connection, even worse, to establish the connection requires deserialization of unverified code and data.
 * Smart proxy codebase jar files contain required permissions, the client can configure for a default set of permissions to grant to smart proxy's, the actual permissions granted will be the intersection of the sets of those required by the proxy and those the client allows, providing clients a way to limit proxy functionality for security reasons if necessary, while adhering to least privilege principles to limit security vulnerabilities.
 
-# Atomic Serialization example:
+## Atomic Serialization example:
 
+    @AtomicSerial
+    class Matches implements Serializable {
+
+        private static final long serialVersionUID = 2L;
+
+        /**
+         * ServiceMatches.items as an ArrayList of Item
+         *
+         * @serial
+         */
+        private final List items;
+        /**
+         * ServiceMatches.totalMatches
+         *
+         * @serial
+         */
+        private final int totalMatches;
+    
+        Matches(GetArg arg) throws IOException{
+            this(Valid.copyCol(arg.get("items", null, List.class),
+			       new LinkedList<Item>(),
+			       Item.class),
+	        arg.get("totalMatches",0)
+            );
+        }
+
+        /** Simple constructor. */
+        public Matches(List items, int totalMatches) {
+	    this.items = items;
+	    this.totalMatches = totalMatches;
+        }
+
+        /** Converts a Matches to a ServiceMatches. */
+        ServiceMatches get() throws RemoteException {
+	    return new ServiceMatches(Item.toServiceItem(items), totalMatches);
+        }
+    
+        private void writeObject(ObjectOutputStream out) throws IOException {
+	    out.defaultWriteObject();
+        }
+    }
 
 
 
