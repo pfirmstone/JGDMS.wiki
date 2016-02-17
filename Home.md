@@ -32,11 +32,11 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
         private final int totalMatches;
     
         Matches(GetArg arg) throws IOException{
-                this(Valid.copyCol(arg.get("items", null, List.class),
-			           new LinkedList<Item>(),
-			           Item.class),
-	            arg.get("totalMatches",0)
-                );
+            this(Valid.copyCol(arg.get("items", null, List.class),
+			       new LinkedList<Item>(),
+			       Item.class),
+	        arg.get("totalMatches",0)
+            );
         }
 
         /** Simple constructor. */
