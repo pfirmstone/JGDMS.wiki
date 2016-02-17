@@ -32,26 +32,26 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
         private final int totalMatches;
     
         Matches(GetArg arg) throws IOException{
-            this(Valid.copyCol(arg.get("items", null, List.class),
-			       new LinkedList<Item>(),
-			       Item.class),
-	        arg.get("totalMatches",0)
-            );
+                this(Valid.copyCol(arg.get("items", null, List.class),
+			           new LinkedList<Item>(),
+			           Item.class),
+	            arg.get("totalMatches",0)
+                );
         }
 
         /** Simple constructor. */
         public Matches(List items, int totalMatches) {
-	    this.items = items;
-	    this.totalMatches = totalMatches;
+	        this.items = items;
+	        this.totalMatches = totalMatches;
         }
 
         /** Converts a Matches to a ServiceMatches. */
         ServiceMatches get() throws RemoteException {
-	    return new ServiceMatches(Item.toServiceItem(items), totalMatches);
+	        return new ServiceMatches(Item.toServiceItem(items), totalMatches);
         }
     
         private void writeObject(ObjectOutputStream out) throws IOException {
-	    out.defaultWriteObject();
+	        out.defaultWriteObject();
         }
     }
 
