@@ -67,7 +67,7 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
 ###Discussion of example
 Notice the annotation @AtomicSerial? this indicates the class has a constructor that accepts a single GetArg argument.  Implementing @AtomicSerial is actually very simple, and in most cases only requires the addition of a constructor.  Valid provides utility methods to simplify validation of invariants, in this case the List is being defensively copied into a new LinkedList and all elements are type checked, ensuring they are instances of Item.   You may have also noticed that GetArg.get(String name, T default, Class<T> type) performs type checking.  
 
-In case you're wondering why type checking is necessary, java Generic's only perform type checks at compile time, an attacker could send you a Collection containing an object your not expecting, so it's important to validate the contents of your collections during construction.
+In case you're wondering why type checking is necessary, java Generic's only perform type checks at compile time, an attacker could send you a Collection containing an object you're not expecting, so it's important to validate the contents of your collections during construction.
 
 It is a requirement of @AtomicSerial that all invariant checks are performed before calling another constructor, this guarantees an instance of your object will not be created if invariants are not satisfied, thus an attacker cannot obtain an instance using a finalizer or stream reference.
 
