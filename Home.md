@@ -12,6 +12,19 @@ The name River-Internet is tongue in cheek, the intent is actually to provide a 
 * Smart proxy codebase jar files contain required permissions, the client can configure for a default set of permissions to grant to smart proxy's, the actual permissions granted will be the intersection of the sets of those required by the proxy and those the client allows, providing clients a way to limit proxy functionality for security reasons if necessary, while adhering to least privilege principles to limit security vulnerabilities.
 
 ## Atomic Serialization example:
+    import java.io.IOException;
+    import java.io.InvalidObjectException;
+    import java.io.ObjectOutputStream;
+    import java.io.Serializable;
+    import java.rmi.RemoteException;
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.LinkedList;
+    import java.util.List;
+    import net.jini.core.lookup.ServiceMatches;
+    import org.apache.river.api.io.AtomicSerial;
+    import org.apache.river.api.io.AtomicSerial.GetArg;
+    import org.apache.river.api.io.Valid;
 
     @AtomicSerial
     class Matches implements Serializable {
