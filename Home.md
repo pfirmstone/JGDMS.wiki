@@ -71,7 +71,11 @@ In case you're wondering why type checking is necessary, java Generic's only per
 
 It is a requirement of @AtomicSerial that all invariant checks are performed before calling another constructor, this guarantees an instance of your object will not be created if invariants are not satisfied, thus an attacker cannot obtain an instance using a finalizer or stream reference.
 
-There's also a lot more going on under the hood, the developer need not be too concerned about, for example the above ArrayList of items is replaced by another List implementation during serialization with org.apache.river.api.io.AtomicMarshalOutputStream.  Because Java Collections cannot be safely deserialized without the risk of DOS occurring, Collection, List, Set, SortedSet, Map and SortedMap's are all replaced in the stream, so most of the hard work is done for you, all you have to do is defensively copy during construction, perform type checks and check any other invariants you may have.  Valid also provides a lot of other useful invariant validation methods a developer might typically perform.
+Note that the Item class above also implements @AtomicSerial, it too performs invariant validation.  In fact, the administrator can use the java security policy to control which codebases may be involved in deserialization, by granting permission org.apache.river.api.io.DeSerializationPermission "ATOMIC";  Serializable Object's that only have primitive fields, or are stateless, don't need to implement @AtomicSerial and are not controlled by DeSerializationPermission at this time.
+
+There's also a lot more going on under the hood, the developer need not be too concerned about, for example the above List of items is replaced with a safe List implementation during serialization by org.apache.river.api.io.AtomicMarshalOutputStream.  Because Java Collections cannot be safely deserialized without the risk of DOS occurring, Collection, List, Set, SortedSet, Map and SortedMap's are all replaced in the stream, so most of the hard work is done for you, all you have to do is defensively copy during construction, perform type checks and check any other invariants you may have.  Valid also provides a lot of other useful invariant validation methods a developer might typically perform, such as throwing an InvalidObjectException with a message if an argument shouldn't be null.  I think there's an opportunity here to use Lambda expressions as well, for more complex invariant validation checks.
+
+
 
 
 
