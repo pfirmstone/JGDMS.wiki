@@ -1,6 +1,6 @@
-Welcome to the river-internet wiki!
+Welcome to the JGDMS wiki!
 
-The name River-Internet is tongue in cheek, the intent is actually to provide a secure version of River / Jini, over IPv6 networks.
+The intent of JGDMS is to provide a secure version of Apache River / Jini, over IPv6 networks and to encourage the Apache River project to adopt these changes.
 
 # Goals (under development):
 * TLSv1.2 by default, with support for the latest cyphers, including elliptic curve cryptography.
