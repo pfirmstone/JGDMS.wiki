@@ -64,7 +64,7 @@ The intent of JGDMS is to provide a secure version of Apache River / Jini, over 
         }
     }
 
-###Discussion of example
+### Discussion of example
 Notice the annotation @AtomicSerial? this indicates the class has a constructor that accepts a single GetArg argument.  Implementing @AtomicSerial is actually very simple, and in most cases only requires the addition of a constructor.  Valid provides utility methods to simplify validation of invariants, in this case the List is being defensively copied into a new LinkedList and all elements are type checked, ensuring they are instances of Item.   You may have also noticed that GetArg.get(String name, T default, Class<T> type) performs type checking.  
 
 In case you're wondering why type checking is necessary, java Generic's only perform type checks at compile time, an attacker could send you a Collection containing an object you're not expecting, so it's important to validate the contents of your collections during construction.
