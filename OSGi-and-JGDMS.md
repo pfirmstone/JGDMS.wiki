@@ -57,6 +57,6 @@ In an OSGi environment, net.jini.jeri.Endpoint (EP) and net.jini.jeri.ServerEndp
 
     ============================================================
 ## Two kinds of proxy's
-There are two kinds of proxy's in JGDMS, smart proxy's (that have a dedicated proxy bundle containing proxy class files) and dynamically generated proxy's (that only utilise published Service API classes and any imported packages by Service API).  Dynamic proxy endpoints must have a reference to the Service API bundle in each JVM.
+There are two kinds of proxy's in JGDMS, smart proxy's (that have a dedicated proxy bundle containing proxy class files) and dynamically generated proxy's (that only utilise published Service API classes their dependencies).  Dynamic proxy endpoints must have a reference to the Service API bundle in each JVM.
 
 Additionally Jini Services often have methods that expect a callback exported object that can invoke method calls from the remote end (to send an event to a remote event listener for example), best practise is to utilise only dynamic proxy's for call back's in an OSGi environment.  While it is possible to utilise a smart proxy as a callback, by providing a codebase that contains all necessary classes, which will have the Service API as the parent ClassLoader at the remote end, it is generally inadvisable because there will be no version control for smart proxy code in this instance.
