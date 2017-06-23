@@ -66,3 +66,6 @@ Additionally Jini Services often have methods that expect a callback exported ob
 
 ## The OSGi Distribution Provider Implementation
 At this time, rather than provide an implementation of an OSGi Distribution Provider it has been left for community input and development.
+
+## JGDMS is not RMI
+Unlike Java RMI, JGDMS accepts ClassLoader arguments for it's endpoints, allowing it to avoid the problems experienced during Deserialization with RMI.  In addition JGDMS provides much improved security and is extensible to other protocols and has endpoint implementations for https, TLS and Kerberos among others.
