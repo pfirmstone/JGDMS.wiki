@@ -24,7 +24,7 @@ In an OSGi environment, net.jini.jeri.Endpoint (EP) and net.jini.jeri.ServerEndp
                                                       |
      ____________________                       ______|_______
     |                    |   Imports packages  |              |
-    |   Service Bundle   |<--------------------| Proxy Bundle |---SEP
+    |   Service Bundle   |<--------------------| Proxy Bundle |--SEP
     |   Implements       |      from proxy     |______________|   |
     |   Proxy API        |                                        |
     |____________________|                                        |
