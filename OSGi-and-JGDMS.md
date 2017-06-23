@@ -1,0 +1,58 @@
+# OSGi and JGDMS
+## Modules
+All JGDMS Modules are also OSGi Bundles.
+## Service Lookup
+JGDMS implements Jini Lookup and Discovery, with support for [IPv6 Multicast](https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml) in addition to IPv4.  OSGi utilises it's own service registrar to lookup services.  OSGi users should utilise net.jini.lookup.ServiceDiscoveryManager to discover Jini services, authenticate, and resolve their proxy bundle, prior to deserializing the proxy's state into the proxy's bundle ClassLoader, the service's proxy should then be registered with the OSGi service registrar, where it can be utilised by listening clients.
+## Jini Services structured for use with OSGi
+In an OSGi environment, each net.jini.jeri.Endpoint must have a reference to the proxy bundle's ClassLoader, the same version of the proxy bundle must be used in each jvm.   All serialized classes will be resolved by the proxy bundles at each endpoint.  This limits the classes that can be serialized to those visible to the proxy bundles at each endpoint, this structure ensures that serialization works as expected, and is managed by OSGi versioning, it also has security advantages.  The management agent must be implemented by the user to register discovered Jini services with the OSGi registry.
+
+
+                              SERVER JVM
+    ============================================================
+    
+                                                ______________
+                                               |              |
+                                               |  Service     |
+                                               |  API Bundle  |
+                                               |______________|
+                                                      |
+                                                      |
+                                                   Imports
+                                                     API
+                                                   Packages
+                                                      |
+                                                      |
+     ____________________                       ______|_______
+    |                    |   Imports packages  |              |
+    |   Service Bundle   |<--------------------| Proxy Bundle |---EP
+    |   Implements       |      from proxy     |______________|   |
+    |   Proxy API        |                                        |
+    |____________________|                                        |
+                                                                  |
+    ============================================================  |
+                                                                  |
+                                                                  |
+                                                                  |
+                                                                  C
+                                                                  O
+                               CLIENT JVM                         M
+    ============================================================  |
+                                                                  L
+                                                ______________    I
+     ____________________                      |              |   N
+    |                    |   Imports packages  |  Service     |   K
+    |  Management Agent  |<--------------------|  API Bundle  |   |
+    |  Discovers &       |       from API      |______________|   |
+    |  Registers service |                            |           |
+    |____________________|                            |           |
+                                                   Imports        |
+                                                     API          |
+                                                   Packages       |
+                                                      |           |
+                                                      |           |
+                                                ______|_______    |
+                                               |              |   |
+                                               | Proxy Bundle |---EP
+                                               |______________|	
+
+    ============================================================
