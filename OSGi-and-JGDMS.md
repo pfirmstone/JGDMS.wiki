@@ -2,9 +2,9 @@
 ## Modules
 All JGDMS Modules are also OSGi Bundles.  There are no split packages or circular dependency relationships in JGDMS.
 ## Service Lookup
-JGDMS implements Jini Lookup and Discovery, with support for [IPv6 Multicast](https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml) in addition to IPv4.  OSGi utilises it's own service registrar to lookup services.  OSGi users should utilise net.jini.lookup.ServiceDiscoveryManager to discover Jini services, authenticate, and resolve their proxy bundles dependencies, prior to deserializing the proxy's state into the proxy's bundle ClassLoader. After this potentially lengthy process is complete, the service's proxy should then be registered with the OSGi service registrar, where it can be utilised by listening clients.
+JGDMS implements Jini Lookup and Discovery, with support for [IPv6 Multicast](https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml) in addition to IPv4.  OSGi utilises it's own service registrar to lookup services.  OSGi users should utilise net.jini.lookup.ServiceDiscoveryManager to discover Jini services, authenticate, and resolve their proxy bundles dependencies, prior to deserializing the proxy's state into the proxy's bundle ClassLoader. After this potentially lengthy process is complete, the service's proxy should then be registered with the OSGi service registrar by the distribution provider, where it can be utilised by listening clients.
 ## Jini Services structured for use with OSGi
-In an OSGi environment, net.jini.jeri.Endpoint (EP) and net.jini.jeri.ServerEndpoint (SEP) must have a reference to the proxy bundle's ClassLoader in both the client and servers jvm's, the same version of the proxy bundle must be used in each jvm.   All serialized classes will be resolved by the proxy bundles at each endpoint.  This limits the classes that can be serialized to those visible to the proxy bundles at each endpoint, this structure ensures that serialization works as expected, and is managed by OSGi versioning, it also has security advantages.  The management agent must be implemented by the user to register discovered Jini services with the OSGi registry.
+In an OSGi environment, net.jini.jeri.Endpoint (EP) and net.jini.jeri.ServerEndpoint (SEP) must have a reference to the proxy bundle's ClassLoader in both the client and servers jvm's, the same version of the proxy bundle must be used in each jvm.   All serialized classes will be resolved by the proxy bundles at each endpoint.  This limits the classes that can be serialized to those visible to the proxy bundles at each endpoint, this structure ensures that serialization works as expected, and is managed by OSGi versioning, it also has security advantages.  The distribution provider must be implemented by the user to utilise the interfaces in ServiceDiscoveryManager to register discovered Jini services with the OSGi registry.
 
 
                               SERVER JVM
@@ -38,10 +38,10 @@ In an OSGi environment, net.jini.jeri.Endpoint (EP) and net.jini.jeri.ServerEndp
                                CLIENT JVM                         M
     ============================================================  |
                                                                   L
-                                                ______________    I
-     ____________________                      |              |   N
-    |                    |   Imports packages  |  Service     |   K
-    |  Management Agent  |<--------------------|  API Bundle  |   |
+     ____________________                       ______________    I
+    |                    |                     |              |   N
+    |  Distribution      |   Imports packages  |  Service     |   K
+    |  Provider          |<--------------------|  API Bundle  |   |
     |  Discovers &       |       from API      |______________|   |
     |  Registers service |                            |           |
     |____________________|                            |           |
@@ -56,6 +56,9 @@ In an OSGi environment, net.jini.jeri.Endpoint (EP) and net.jini.jeri.ServerEndp
                                                |______________|	
 
     ============================================================
+
+    Exporting a Jini Service is not represented above.
+
 ## Two kinds of proxy's
 There are two kinds of proxy's in JGDMS, smart proxy's (that have a dedicated proxy bundle containing proxy class files) and dynamically generated proxy's (that only utilise published Service API classes their dependencies).  Dynamic proxy endpoints must have a reference to the Service API bundle in each JVM.
 
