@@ -1,6 +1,6 @@
 # OSGi and JGDMS
 ## Modules
-All JGDMS Modules are also OSGi Bundles.
+All JGDMS Modules are also OSGi Bundles.  There are no split packages or circular dependency relationships in JGDMS.
 ## Service Lookup
 JGDMS implements Jini Lookup and Discovery, with support for [IPv6 Multicast](https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml) in addition to IPv4.  OSGi utilises it's own service registrar to lookup services.  OSGi users should utilise net.jini.lookup.ServiceDiscoveryManager to discover Jini services, authenticate, and resolve their proxy bundle, prior to deserializing the proxy's state into the proxy's bundle ClassLoader, the service's proxy should then be registered with the OSGi service registrar, where it can be utilised by listening clients.
 ## Jini Services structured for use with OSGi
