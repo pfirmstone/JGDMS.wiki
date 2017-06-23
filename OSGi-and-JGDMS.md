@@ -56,3 +56,5 @@ In an OSGi environment, net.jini.jeri.Endpoint (EP) and net.jini.jeri.ServerEndp
                                                |______________|	
 
     ============================================================
+## Two kinds of proxy's
+There are two kinds of proxy's in JGDMS, smart proxy's (that have a dedicated proxy bundle) and reflective proxy's that don't.  Reflective proxy endpoints must have a reference to the Service API bundle in each JVM.
