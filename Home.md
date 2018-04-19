@@ -1,4 +1,4 @@
-#Welcome to the JGDMS wiki!
+# Welcome to the JGDMS wiki!
 
 The intent of JGDMS is to provide a secure version of Apache River / Jini, over IPv6 networks and to encourage the Apache River project to adopt these changes.
 
