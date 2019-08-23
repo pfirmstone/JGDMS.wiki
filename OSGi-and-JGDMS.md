@@ -1,6 +1,6 @@
 # OSGi and JGDMS
 ## Modules
-All JGDMS Modules are also OSGi Bundles.  There are no split packages or circular dependency relationships in JGDMS.  Service Provider Interfaces in META-INF are also registered as OSGi services.
+All JGDMS Modules are also OSGi Bundles.  There are no split packages or circular dependency relationships in JGDMS.  Service Provider Interfaces in META-INF are also registered as OSGi services.  net.jini.config.ConfigurationServiceFactory has been added, users can provide this as an OSGi service to dependency inject Configuration instances into Jini Services, Smart Proxy's or client applications.  net.jini.config.ConfigurationProvider::getInstance will retrieve the OSGi service from the OSGi service registry, so Configuration should be retrieved using the provider, rather than directly from the OSGi service registry.
 
 ## InvocationLayerFactory for JERI.
 AtomicILFactory is designed with security and input validation in mind, as well as support for OSGi.  AtomicILFactory has constructors that accept a Class parameter, which can be specified in your configuration files, the ClassLoader of this class will be used for deserialization.  
