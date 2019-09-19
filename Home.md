@@ -5,7 +5,7 @@ The intent of JGDMS is to provide a secure version of Apache River / Jini, over 
 ## News Update Apr 2018:
 AtomicILFactory has been created to allow use of atomic serialization over JERI connections, and support for OSGi, this will be uploaded in the near future, watch this space.
 
-# Goals (under development):
+# Goals (Completed):
 * TLSv1.2 by default, with support for the latest cyphers, including elliptic curve cryptography.
 * Updated ConfidentialityStrength constraint for STRONG encryption.
 * Atomic serialization, for services and clients, to fix security issues that would be present using standard java serialization.
