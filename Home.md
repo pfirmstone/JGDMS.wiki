@@ -8,7 +8,7 @@ AtomicILFactory has been created to allow use of atomic serialization over JERI 
 # Goals (Completed):
 * TLSv1.2 by default, with support for the latest cyphers, including elliptic curve cryptography.
 * Updated ConfidentialityStrength constraint for STRONG encryption.
-* Atomic serialization, for services and clients, to fix security issues that would be present using standard java serialization.
+* Atomic serialization, for services and clients, to fix security issues that would be present using standard java serialization.  De serialization has been completely re-implemented with security in mind.
 * An additional subclass interface of net.jini.core.lookup.ServiceRegistrar, SafeServiceRegistrar, with new lookup method; lookup search results are returned as dynamic bootstrap proxy's that have interfaces to obtain Entry attributes, smart proxy, constraints and ServiceUI directly from distributed service providers after authentication.  This avoids unmarshalling untrusted code, such that ProxyTrust verification is not required.
 * IPv6 Discovery
 * Deprecation of existing ProxyTrust interfaces and classes, these are complex and don't protect against deserialization of unverified / unknown data, before trust (authentication) has been established over the connection, even worse, to establish the connection requires deserialization of unverified code and data.
