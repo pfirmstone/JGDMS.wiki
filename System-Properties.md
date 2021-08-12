@@ -7,8 +7,8 @@
         <td>org.apache.river.activation
           .enableActivateGrant</td>
         <td>This property is interpreted as a boolean value. If true, this
-          implementation invokes <a href="doc/api/net/jini/security/Security.html#grant-java.lang.Class-java.lang.Class-">Security.grant</a>
-          as defined in the specification.  See <a href="doc/api/net/jini/activation/ActivatableInvocationHandler.html">ActivatableInvocationHandler</a></td>
+          implementation invokes <a href="https://pfirmstone.github.io/JGDMS/jgdms-platform/apidocs/net/jini/security/Security.html#grant-java.lang.Class-java.lang.Class-">Security.grant</a>
+          as defined in the specification.  See <a href="https://pfirmstone.github.io/JGDMS/jgdms-activation/apidocs/net/jini/activation/ActivatableInvocationHandler.html">ActivatableInvocationHandler</a></td>
       </tr>
       <tr>
         <td>java.net.preferIPv6Addresses</td>
